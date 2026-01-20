@@ -1,0 +1,13 @@
+.container {
+  padding: 1rem;
+}
+
+#price {
+  color: rgb(var(--text-color-main));
+  font-size: large;
+}
+
+#author-link {
+  display: inline-block;
+  padding: 0.4rem 0;
+}

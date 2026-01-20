@@ -1,0 +1,14 @@
+.container {
+  padding: 1rem;
+}
+
+#main-form {
+  p {
+    margin: 0.4rem 0;
+    font-weight: normal;
+  }
+
+  button {
+    margin-top: 1rem;
+  }
+}

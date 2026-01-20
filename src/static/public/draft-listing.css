@@ -1,0 +1,59 @@
+.container {
+  padding: 1rem;
+}
+
+#draft-form {
+  button {
+    display: block;
+    padding: 0.4rem 0.8rem;
+  }
+
+  select {
+    background-color: #101010;
+    border: 2px solid rgb(var(--accent-color));
+    border-radius: 0.5rem;
+    color: rgb(var(--text-color-main));
+    flex: 2;
+    padding: 0.8rem;
+    margin-top: 0.4rem;
+  }
+
+  textarea {
+    background-color: #101010;
+    border: 2px solid rgb(var(--accent-color));
+    border-radius: 0.5rem;
+    color: rgb(var(--text-color-main));
+    padding: 0.8rem;
+    margin-top: 0.4rem;
+    resize: vertical;
+    height: 8rem;
+    width: 100%;
+  }
+}
+
+#price-container {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
+
+#price {
+  width: 7rem;
+  margin-right: 1rem;
+}
+
+#button-split {
+  align-items: flex-start;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+#save-draft {
+  border-color: rgb(var(--caution-color));
+}
+
+#delete-draft {
+  border-color: rgb(var(--danger-color));
+  margin-top: 1rem;
+}

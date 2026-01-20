@@ -1,0 +1,12 @@
+{
+  "disallowClassLiteralsBeforeIdLiterals": true,
+  "disallowDuplicateAttributes": true,
+  "requireClassLiteralsBeforeAttributes": true,
+  "requireIdLiteralsBeforeAttributes": true,
+  "requireLowerCaseAttributes": true,
+  "requireLowerCaseTags": true,
+  "requireSpaceAfterCodeOperator": true,
+  "validateAttributeQuoteMarks": "\"",
+  "validateExtensions": true,
+  "validateIndentation": 2
+}

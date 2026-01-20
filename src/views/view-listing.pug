@@ -1,0 +1,25 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Index#{websiteTitleSuffix}
+    link(rel="stylesheet", type="text/css", href="/static/common.css")
+    link(rel="stylesheet", type="text/css", href="/static/view-listing.css")
+  body
+    include includes/header.pug
+    .container
+      .listing
+        h1.title #{listing.title}
+        .duller price:&nbsp;
+          if listing.price.isZero()
+            span#price Free
+          else if !listing.price
+            span#price No price specified
+          else
+            span#price #{getCurrencyDisplayString(listing.currency)} #{listing.price}
+
+        a#author-link(href=`/users/${listing.author.vanityId}`)
+          .a-desc-no-deco.duller posted by&nbsp;
+          span #{listing.author.displayName}
+        .description #{listing.description}

@@ -1,0 +1,35 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Index#{websiteTitleSuffix}
+    link(rel="stylesheet", type="text/css", href="/static/common.css")
+    link(rel="stylesheet", type="text/css", href="/static/index.css")
+  body
+    include includes/header.pug
+    .container
+      h1 Classifieds
+      if isSignedIn
+        a#post-new(href="/listings/create") Post a listing
+      else
+        a#post-new(href="/accounts/sign-in?redirect=%2Flistings%2Fcreate") Sign in to post a listing
+      #listings
+        each listing in listings
+          .listing
+            a.to-listing(href=`/listings/${listing.id}`)
+              .title #{listing.title}
+              if listing.price !== null && listing.price.isZero()
+                .a-desc-no-deco Free
+              else if !listing.price
+                .a-desc-no-deco No price specified
+              else
+                .a-desc-no-deco #{getCurrencyDisplayString(listing.currency)} #{listing.price}
+
+            a.to-author(href=`/users/${listing.author.vanityId}`)
+              .a-desc-no-deco.duller posted by&nbsp;
+              span.author #{listing.author.displayName}
+            if (listing.description.length > 200)
+              .description #{listing.description.substring(0, 200)}&hellip;
+            else
+              .description #{listing.description}

@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma_client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Session {
+  id        String   @id
+  sid       String   @unique
+  data      String
+  expiresAt DateTime
+}
+
+model Account {
+  id           Int      @id @default(autoincrement())
+  createdAt    DateTime @default(now())
+  email        String   @unique
+  telNumber    String?  @unique
+  passwordHash String
+  user         User     @relation(fields: [userId], references: [id])
+  userId       Int      @unique
+}
+
+model User {
+  id          Int       @id @default(autoincrement())
+  account     Account?
+  vanityId    String    @unique
+  displayName String
+  listings    Listing[]
+}
+
+model Listing {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  createdAt   DateTime @default(now())
+  title       String
+  description String
+  author      User     @relation(fields: [authorId], references: [id])
+  authorId    Int
+  price       Decimal?
+  currency    String?
+}

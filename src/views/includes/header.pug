@@ -1,0 +1,25 @@
+header
+  .split
+    .left
+      a(href="/") sister-jellyfish
+    .right
+      if isSignedIn
+        form#signout-form(action="/accounts/sign-out" method="POST" hidden)
+          input(type="hidden" name="csrfToken" value=csrfToken)
+        button.sign-out(type="submit" form="signout-form") Sign out
+        .vsep
+        a Account
+      else
+        if !isSignInPage
+          a(href="/accounts/sign-in") Sign in
+        else
+          a(aria-current="page") Sign in
+
+        .vsep
+
+        if !isSignUpPage
+          a(href="/accounts/sign-up") Sign up
+        else
+          //- Use aria-current="step" since there are technically mutliple sign up steps,
+          //- if you count the "send email" + "create account" pages separately
+          a(aria-current="step") Sign up

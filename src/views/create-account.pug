@@ -1,0 +1,35 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Create an account#{websiteTitleSuffix}
+    link(rel="stylesheet", type="text/css", href="/static/common.css")
+    link(rel="stylesheet", type="text/css", href="/static/signup-signin.css")
+  body
+    - const isSignUpPage = true;
+    include includes/header.pug
+    .container
+      h1 Create an account
+      form#main-form(method="POST" enctype="multipart/form-data")
+        input(type="hidden" name="csrfToken" value=csrfToken)
+
+        label(for="email") Email address
+        input#email(type="email", name="email", value=email, tabindex="-1", readonly)
+
+        label(for="password") Password
+        input#password(type="password", name="password", required)
+
+        label(for="name") Display name
+        input#name(type="text", name="name", required)
+
+        label(for="vanity-id") Unique ID
+        input#vanity-id(type="text", name="vanityId", required)
+        p#fine-print
+          small This won't be used for logging in, only for your profile.
+
+        label(for="profile-picture") Profile picture
+        input#profile-picture(type="file" name="profilePicture" accept="image/*)
+
+        button(type="submit") Create account
+

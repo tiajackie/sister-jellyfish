@@ -1,0 +1,43 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title New listing#{websiteTitleSuffix}
+    link(rel="stylesheet", type="text/css", href="/static/common.css")
+    link(rel="stylesheet", type="text/css", href="/static/draft-listing.css")
+  body
+    include includes/header.pug
+    //- add link to edit existing?
+    .container
+      if existingListing
+        h1 Edit listing
+      else
+        h1 New listing
+      form#draft-form(method="POST" enctype="multipart/form-data")
+        input(type="hidden" name="csrfToken" value=csrfToken)
+
+        label(for="title") Title
+        input#title(type="text" name="title" required)
+
+        label(for="price") Price
+        #price-container
+          input#price(type="number" name="price" step="0.01" min="0")
+
+          select#currency-select(name="currency")
+            option(value="GHS", selected) Ghanaian cedi (GH₵)
+            option(value="NGN") Nigerian naira (₦)
+
+        label(for="description") Details
+        textarea#description(name="description" placeholder="Enter some optional details...")
+
+        //- TODO: add category selector
+
+        #button-split
+          #draft-actions
+            button#save-draft(type="submit" formaction="./draft/save") Save draft
+            if existingListing
+              form#delete-draft-form(action="./draft/delete" method="POST" hidden)
+                input(type="hidden" name="csrfToken" value=csrfToken)
+              button#delete-draft(type="submit" form="delete-draft-form") Delete draft
+          button(type="submit") Create listing

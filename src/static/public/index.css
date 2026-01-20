@@ -1,0 +1,53 @@
+.container {
+  padding: 1rem 0;
+
+  h1 {
+    margin: 1rem;
+  }
+}
+
+#post-new {
+  background-color: black;
+  border: 2px solid rgb(var(--accent-color));
+  border-radius: 0.5rem;
+  display: block;
+  font-size: large;
+  font-weight: bold;
+  margin: 1rem;
+  padding: 1rem;
+  text-align: center;
+
+  &:hover,
+  &:focus,
+  &:active {
+    background-color: #202020;
+  }
+}
+
+#listings {
+  .listing {
+    background: black;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .to-listing {
+    display: block;
+
+    .title {
+      font-size: large;
+      font-weight: bold;
+    }
+  }
+
+  .to-author {
+    display: inline-block;
+    padding: 0.4rem 0;
+    font-size: small;
+  }
+
+  .description {
+    color: rgb(var(--text-color-dull));
+    font-size: medium;
+  }
+}

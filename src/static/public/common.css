@@ -1,0 +1,159 @@
+@font-face {
+  font-family: "Crimson Pro";
+  src:
+    local("Crimson Pro"),
+    local("CrimsonPro"),
+    url("/static/fonts/CrimsonPro-VariableFont_wght.ttf"),
+    url("/static/fonts/CrimsonPro-Italic-VariableFont_wght.ttf");
+}
+
+:root {
+  --text-color-main: from #e0efff r g b;
+  --text-color-highlight: from white r g b;
+  --text-color-dull: from #c0c0c0 r g b;
+  --text-color-duller: from #a0a0a0 r g b;
+  --caution-color: from #c0a040 r g b;
+  --danger-color: from #c06060 r g b;
+  --accent-color: from darkcyan r g b;
+  --dull-color: from #808080 r g b;
+}
+
+* {
+  /* Default to border-box for all elements */
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: "Crimson Pro", serif;
+  color: rgb(var(--text-color-main));
+  background: #202828;
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+a {
+  color: rgb(var(--text-color-main));
+  text-decoration-color: rgb(var(--dull-color));
+  transition-duration: 80ms;
+
+  &:hover,
+  &:focus,
+  &:active {
+    transition-duration: 80ms;
+    color: rgb(var(--text-color-highlight));
+    text-decoration-color: rgb(var(--accent-color));
+  }
+}
+
+header {
+  font-size: large;
+  position: sticky;
+  top: 0;
+  margin: 0;
+  padding: 0;
+  background: black;
+  border-bottom: 1px solid rgb(var(--accent-color));
+
+  .split {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 1rem;
+  }
+
+  .vsep {
+    display: inline-block;
+    width: 1px;
+    height: 60%;
+    background: linear-gradient(rgb(var(--dull-color) / 0%),
+        rgb(var(--dull-color)) 40%,
+        rgb(var(--dull-color)) 60%,
+        rgb(var(--dull-color) / 0%) 100%);
+    vertical-align: middle;
+  }
+
+  a {
+    display: inline-block;
+    line-height: 4rem;
+    padding: 0 0.4rem;
+
+    &:not([href]) {
+      color: rgb(var(--text-color-highlight));
+      font-weight: bold;
+    }
+  }
+
+  .sign-out {
+    border-color: rgb(var(--danger-color));
+    margin: 0 0.4rem;
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+form {
+  background: black;
+  padding: 1rem;
+}
+
+label {
+  display: block;
+  margin-top: 0.8rem;
+}
+
+input {
+  background-color: #101010;
+  border: 2px solid rgb(var(--accent-color));
+  border-radius: 0.5rem;
+  color: rgb(var(--text-color-main));
+  padding: 0.8rem;
+  margin-top: 0.4rem;
+  width: 100%;
+}
+
+button {
+  background-color: black;
+  border: 2px solid rgb(var(--accent-color));
+  border-radius: 0.5rem;
+  color: rgb(var(--text-color-main));
+  font: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  text-align: center;
+
+  &:hover,
+  &:focus,
+  &:active {
+    color: rgb(var(--text-color-highlight));
+    background-color: #202020;
+  }
+}
+
+.wide-button {
+  display: block;
+  font-size: large;
+  font-weight: bold;
+  padding: 1rem;
+  width: 100%;
+}
+
+.duller {
+  color: rgb(var(--text-color-duller));
+}
+
+.a-desc-no-deco {
+  /* inline-block allows for no text decoration. I'm not sure why */
+  display: inline-block;
+  text-decoration: none;
+}
+
+h1 {
+  font-size: x-large;
+  font-weight: normal;
+  margin: 1rem 0;
+}

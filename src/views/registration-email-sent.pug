@@ -1,0 +1,22 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Create an account#{websiteTitleSuffix}
+    link(rel="stylesheet", type="text/css", href="/static/common.css")
+    link(rel="stylesheet", type="text/css", href="/static/signup-signin.css")
+  body
+    - const isSignUpPage = true;
+    include includes/header.pug
+    .container
+      h1 Check your email
+      p
+        | We've sent a verification email to the address you provided.
+        br
+        | Please follow the link there to verify your email address and finish creating your account.
+      p
+        | This link will be valid for #{linkValidTimeMinutes} minutes.
+        br
+        | If you don't see it, make sure to check your spam and junk folders as well.
+        //- TODO: add resend link

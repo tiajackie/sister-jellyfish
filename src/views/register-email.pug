@@ -1,0 +1,24 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Create an account#{websiteTitleSuffix}
+    link(rel="stylesheet", type="text/css", href="/static/common.css")
+    link(rel="stylesheet", type="text/css", href="/static/signup-signin.css")
+  body
+    - const isSignUpPage = true;
+    include includes/header.pug
+    .container
+      h1 Create an account
+      form#main-form(method="POST")
+        input(type="hidden" name="csrfToken" value=csrfToken)
+
+        label(for="email") What's your email address?
+          p
+            small We'll send you a sign-up link so you can create an account.
+        input#email(type="email", name="email", required)
+
+        //- TODO: include CSRF token
+
+        button.wide-button(type="submit") Sign up

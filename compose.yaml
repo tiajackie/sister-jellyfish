@@ -1,0 +1,136 @@
+services:
+  # ========================================
+  # Development Service
+  # ========================================
+  server-dev:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+      target: development
+    container_name: sister-jellyfish-server-dev
+    ports:
+      - '${DEV_PORT}:3000' # API server
+      - '${DEBUG_PORT}:9229' # Node.js debugger
+    environment:
+      APP_URL: ${APP_URL}
+      NODE_ENV: development
+      DOCKER_ENV: 'true'
+      POSTGRES_HOST: ${POSTGRES_HOST}
+      POSTGRES_PORT: ${POSTGRES_PORT}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS_DEV}
+      SESSION_SECRET: ${SESSION_SECRET_DEV}
+      SIGNUP_TOKEN_SECRET: ${SIGNUP_TOKEN_SECRET_DEV}
+      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET_DEV}
+      CSRF_SECRET: ${CSRF_SECRET_DEV}
+      # Placeholder API keys
+      SENDGRID_API_KEY: 'SENDGRID_API_KEY placeholder for development'
+    volumes:
+      - ./src:/app/src:readonly
+      - ./package.json:/app/package.json
+    depends_on:
+      db:
+        condition: service_healthy
+    develop:
+      watch:
+        - action: sync
+          path: ./src
+          target: /app/src
+          ignore:
+            - '**/*.test.*'
+            - '**/__tests__/**'
+        - action: rebuild
+          path: ./package.json
+    restart: unless-stopped
+    networks:
+      - sister-jellyfish-network
+
+  # ========================================
+  # Production Service
+  # ========================================
+  server-prod:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+      target: production
+    container_name: sister-jellyfish-server-prod
+    ports:
+      - '${PROD_PORT}:3000'
+    environment:
+      APP_URL: ${APP_URL}
+      NODE_ENV: production
+      POSTGRES_HOST: ${POSTGRES_HOST}
+      POSTGRES_PORT: ${POSTGRES_PORT}
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS_PROD}
+      SESSION_SECRET: ${SESSION_SECRET_PROD}
+      SIGNUP_TOKEN_SECRET: ${SIGNUP_TOKEN_SECRET_PROD}
+      ENCRYPTION_SECRET: ${ENCRYPTION_SECRET_PROD}
+      CSRF_SECRET: ${CSRF_SECRET_PROD}
+      # API keys
+      SENDGRID_API_KEY: ${SENDGRID_API_KEY}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: ${PROD_MEMORY_LIMIT}
+          cpus: ${PROD_CPU_LIMIT}
+        reservations:
+          memory: ${PROD_MEMORY_RESERVATION}
+          cpus: ${PROD_CPU_RESERVATION}
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    networks:
+      - sister-jellyfish-network
+    profiles:
+      - prod
+
+  # ========================================
+  # PostgreSQL Database Service
+  # ========================================
+  db:
+    image: postgres:18-alpine
+    container_name: sister-jellyfish-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - '${POSTGRES_PORT}:5432'
+    restart: unless-stopped
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+    networks:
+      - sister-jellyfish-network
+
+# ========================================
+# Volume Configuration
+# ========================================
+volumes:
+  postgres_data:
+    name: sister-jellyfish-postgres-data
+    driver: local
+
+# ========================================
+# Network Configuration
+# ========================================
+networks:
+  sister-jellyfish-network:
+    name: sister-jellyfish-network
+    driver: bridge
