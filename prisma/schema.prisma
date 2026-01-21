@@ -15,17 +15,17 @@ model Session {
 }
 
 model Account {
-  id           Int      @id @default(autoincrement())
+  id           BigInt   @id @default(autoincrement())
   createdAt    DateTime @default(now())
   email        String   @unique
   telNumber    String?  @unique
   passwordHash String
   user         User     @relation(fields: [userId], references: [id])
-  userId       Int      @unique
+  userId       BigInt   @unique
 }
 
 model User {
-  id          Int       @id @default(autoincrement())
+  id          BigInt    @id @default(autoincrement())
   account     Account?
   vanityId    String    @unique
   displayName String
@@ -33,12 +33,13 @@ model User {
 }
 
 model Listing {
-  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  id          BigInt   @id @default(autoincrement())
+  publicId    String   @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   createdAt   DateTime @default(now())
   title       String
   description String
   author      User     @relation(fields: [authorId], references: [id])
-  authorId    Int
+  authorId    BigInt
   price       Decimal?
   currency    String?
 }
