@@ -25,21 +25,42 @@ model Account {
 }
 
 model User {
-  id          BigInt    @id @default(autoincrement())
-  account     Account?
-  vanityId    String    @unique
-  displayName String
-  listings    Listing[]
+  id            BigInt         @id @default(autoincrement())
+  account       Account?
+  vanityId      String         @unique
+  displayName   String
+  listings      Listing[]
+  rasterUploads RasterUpload[]
 }
 
 model Listing {
-  id          BigInt   @id @default(autoincrement())
-  publicId    String   @unique @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  createdAt   DateTime @default(now())
-  title       String
-  description String
-  author      User     @relation(fields: [authorId], references: [id])
-  authorId    BigInt
-  price       Decimal?
-  currency    String?
+  id             BigInt          @id @default(autoincrement())
+  publicId       String          @unique @default(dbgenerated("uuidv7()")) @db.Uuid
+  createdAt      DateTime        @default(now())
+  title          String
+  description    String
+  author         User            @relation(fields: [authorId], references: [id])
+  authorId       BigInt
+  price          Decimal?
+  currency       String?
+  listingRasters ListingRaster[]
+}
+
+model RasterUpload {
+  id             BigInt          @id @default(autoincrement())
+  path           String
+  createdAt      DateTime        @default(now())
+  uploader       User            @relation(fields: [uploaderId], references: [id])
+  uploaderId     BigInt
+  listingRasters ListingRaster[]
+}
+
+model ListingRaster {
+  listing         Listing      @relation(fields: [listingId], references: [id])
+  listingId       BigInt
+  raster          RasterUpload @relation(fields: [rasterId], references: [id])
+  rasterId        BigInt
+  displayPriority Int
+
+  @@id([listingId, rasterId])
 }
