@@ -237,11 +237,6 @@ router.route("/create/:token")
       return;
     }
 
-    if (req.file) {
-      const pfpPath = await saveProfilePicture(req.file.path);
-
-    }
-
     try {
       const passwordHash = await hashPassword(password);
       const newAccount = await prisma.account.create({
@@ -252,6 +247,24 @@ router.route("/create/:token")
         },
       });
       console.log(`Created new account ID ${newAccount.id.toString()}`);
+
+      // Saving the profile picture is done separately from account creation because this
+      // adds a new point of failure, but the pfp is optional.
+      // This way, even if saving/setting the pfp fails, the account will still be created.
+      if (req.file) {
+        const pfpPath = await saveProfilePicture(req.file.path);
+        await prisma.user.update({
+          where: { id: newAccount.userId },
+          data: {
+            pfp: {
+              create: {
+                path: pfpPath,
+                uploaderId: newAccount.userId,
+              },
+            },
+          },
+        });
+      }
 
       // When logging in, generate a new session to prevent session fixation attacks.
       req.session.regenerate((err) => {

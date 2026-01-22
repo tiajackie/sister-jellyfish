@@ -13,6 +13,7 @@ import { prisma } from "./prisma-client";
 import accountsRouter from "./routes/accounts";
 import listingsRouter from "./routes/listings";
 import uploadsRouter from "./routes/uploads";
+import usersRouter from "./routes/users";
 import { createCsrfToken, verifyCsrfToken } from "./services/csrf-tokens";
 import { getCurrencyDisplayString } from "./services/currency";
 
@@ -118,19 +119,11 @@ app.get("/", async (_req, res) => {
   }
 });
 
-app.get("/users/:vanityId", async (req, res) => {
-  const user = await prisma.user.findUnique({ where: { vanityId: req.params.vanityId } });
-  if (!user) {
-    res.status(404).json({ error: "User not found" });
-  } else {
-    res.json(user);
-  }
-});
-
 
 app.use("/listings", listingsRouter);
 app.use("/accounts", accountsRouter);
 app.use("/uploads", uploadsRouter);
+app.use("/users", usersRouter);
 
 
 const PORT = 3000;
