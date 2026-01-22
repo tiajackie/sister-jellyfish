@@ -1,4 +1,13 @@
 services:
+  # This init container is only used where uploads are stored on the server.
+  # TODO: once a CDN is used for uploads, remove this.
+  server-init:
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+      target: build
+    volumes:
+      - server-uploads:/app/uploads
   # ========================================
   # Development Service
   # ========================================
@@ -30,9 +39,12 @@ services:
     volumes:
       - ./src:/app/src:readonly
       - ./package.json:/app/package.json
+      - server-uploads:/app/uploads
     depends_on:
       db:
         condition: service_healthy
+      server-init:
+        condition: service_completed_successfully
     develop:
       watch:
         - action: sync
@@ -125,6 +137,9 @@ services:
 volumes:
   postgres_data:
     name: sister-jellyfish-postgres-data
+    driver: local
+  server-uploads:
+    name: sister-jellyfish-server-uploads
     driver: local
 
 # ========================================

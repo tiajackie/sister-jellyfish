@@ -57,6 +57,11 @@ RUN npm run build
 # Set proper ownership
 RUN chown -R nodejs:nodejs /app
 
+# Set ownership of the uploads directory.
+# This container will run just this command, then exit.
+# TODO: once a CDN or whatnot is used for uploads, this becomes unnecessary.
+ENTRYPOINT ["/bin/sh", "-c", "chown -R nodejs:nodejs /app/uploads"]
+
 # ========================================
 # Development Stage
 # ========================================
