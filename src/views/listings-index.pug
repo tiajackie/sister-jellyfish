@@ -17,12 +17,12 @@ html(lang="en")
       #listings
         each listing in listings
           .listing
-            a.to-listing(href=`/listings/${listing.id}`)
+            a.to-listing(href=`/listings/${listing.publicId}`)
               .title #{listing.title}
-              if listing.price !== null && listing.price.isZero()
-                .a-desc-no-deco Free
-              else if !listing.price
+              if listing.price === null
                 .a-desc-no-deco No price specified
+              else if listing.price.isZero()
+                .a-desc-no-deco Free
               else
                 .a-desc-no-deco #{getCurrencyDisplayString(listing.currency)} #{listing.price}
 

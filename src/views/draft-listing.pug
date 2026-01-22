@@ -14,9 +14,7 @@ html(lang="en")
         h1 Edit listing
       else
         h1 New listing
-      form#draft-form(method="POST" enctype="multipart/form-data")
-        input(type="hidden" name="csrfToken" value=csrfToken)
-
+      form#draft-form(action=`?csrfToken=${csrfToken}` method="POST" enctype="multipart/form-data")
         label(for="title") Title
         input#title(type="text" name="title" required)
 

@@ -31,7 +31,7 @@ const router = express.Router();
 // Set some generous limits to prevent DOS.
 // TODO: remove magic numbers
 const upload = multer({
-  dest: path.join("/uploads", "temp"),
+  dest: path.join("/app", "uploads", "temp"),
   limits: {
     fields: 100,
     files: 10,
@@ -256,8 +256,8 @@ router.route("/create/:token")
       // When logging in, generate a new session to prevent session fixation attacks.
       req.session.regenerate((err) => {
         if (!err) {
-          req.session.accountId = newAccount.id;
-          req.session.userId = newAccount.userId;
+          req.session.accountId = newAccount.id.toString();
+          req.session.userId = newAccount.userId.toString();
           res.redirect(303, AFTER_LOGIN_REDIRECT_LOCATION);
         } else {
           console.error(err);
@@ -400,8 +400,8 @@ router.route("/sign-in")
       // When logging in, generate a new session to prevent session fixation attacks.
       req.session.regenerate((err) => {
         if (!err) {
-          req.session.accountId = account.id;
-          req.session.userId = account.userId;
+          req.session.accountId = account.id.toString();
+          req.session.userId = account.userId.toString();
           const redirectParam = req.query["redirect"];
           const redirectLocation = typeof redirectParam === "string" && redirectParam ? redirectParam : AFTER_LOGIN_REDIRECT_LOCATION;
           res.redirect(303, redirectLocation);

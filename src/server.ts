@@ -44,17 +44,22 @@ app.use(
 );
 
 // Declare custom session data fields.
+// These IDs are actually saved in the DB as int64, but
+// using bigint here causes a lot of pain when serializing (e.g. the session store
+// serializes when saving to DB as a JSON string, and express-session itself uses a
+// hash of the JSON string to check for changes).
+// Converting them to strings means some type casting, but is probably less annoying.
 declare module "express-session" {
   interface SessionData {
-    accountId: number,
-    userId: number,
+    accountId: string,
+    userId: string,
   }
 }
 
 // When rendering any page:
 // Include title suffix.
 app.locals["websiteTitleSuffix"] = " — sister-jellyfish";
-// Use
+// Parse URL-encoded bodies by default.
 app.use(express.urlencoded());
 // Include (GET) or check (POST) CSRF tokens.
 const CsrfTokenRequestBodySchema = z.object({ csrfToken: z.string() });
@@ -62,8 +67,18 @@ app.use((req, res, next) => {
   if (req.method === "GET") {
     res.locals["csrfToken"] = createCsrfToken(req.sessionID);
   } else if (req.method === "POST") {
-    const result = CsrfTokenRequestBodySchema.safeParse(req.body);
-    if (result.success && verifyCsrfToken(result.data.csrfToken, req.sessionID)) {
+    let csrfToken: string | undefined;
+    // Accept CSRF token in either query params or body.
+    if (typeof req.query["csrfToken"] === "string") {
+      csrfToken = req.query["csrfToken"];
+    } else {
+      const result = CsrfTokenRequestBodySchema.safeParse(req.body);
+      if (result.success) {
+        csrfToken = result.data.csrfToken;
+      }
+    }
+
+    if (csrfToken && verifyCsrfToken(csrfToken, req.sessionID)) {
       next();
       return;
     }

@@ -12,10 +12,10 @@ html(lang="en")
       .listing
         h1.title #{listing.title}
         .duller price:&nbsp;
-          if listing.price.isZero()
-            span#price Free
-          else if !listing.price
+          if listing.price === null
             span#price No price specified
+          else if listing.price.isZero()
+            span#price Free
           else
             span#price #{getCurrencyDisplayString(listing.currency)} #{listing.price}
 

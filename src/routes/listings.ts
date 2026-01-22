@@ -1,4 +1,6 @@
 import express from "express";
+import multer from "multer";
+import path from "path";
 import { prisma } from "../prisma-client";
 import * as z from "zod";
 
@@ -32,14 +34,25 @@ const CreateListingBodySchema = z.object({
   currency: z.string().optional(),
 });
 
+// Set some generous limits to prevent DOS.
+// TODO: remove magic numbers
+const upload = multer({
+  dest: path.join("/app", "uploads", "temp"),
+  limits: {
+    fields: 100,
+    files: 10,
+    fileSize: 10 * (1024 ** 2), // 10 MB
+  },
+});
+
 router.route("/create")
   .get((_req, res) => {
     res.render("draft-listing");
   })
-  .post(async (req, res) => {
+  .post(upload.none(), async (req, res) => {
     // Refuse listing if there is no login session.
     // Instead, redirect to the login page, with a redirect back to the current page.
-    if (!req.session.userId && req.session.userId !== 0) {
+    if (!req.session.userId) {
       res.redirect(303, `/sign-in?redirect=${encodeURIComponent(req.url)}`);
       return;
     }
@@ -105,24 +118,24 @@ router.route("/create")
       savedCurrency = null;
     }
 
-    const newAd = await prisma.listing.create({
+    const newListing = await prisma.listing.create({
       data: {
         title,
         description,
         price: savedPrice,
         currency: savedCurrency,
-        authorId: req.session.userId,
+        authorId: BigInt(req.session.userId),
       },
     });
 
-    res.redirect(303, `/listings/${newAd.id}`);
+    res.redirect(303, `/listings/${newListing.publicId}`);
   });
 
-router.route("/:id")
+router.route("/:publicId")
   .get(async (req, res) => {
     const listing = await prisma.listing.findUnique({
-      where: { id: req.params.id },
-      include: { author: { select: { displayName: true } } },
+      where: { publicId: req.params.publicId },
+      include: { author: { select: { vanityId: true, displayName: true } } },
     });
     if (listing) {
       res.render("view-listing", { listing });

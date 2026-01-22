@@ -11,9 +11,7 @@ html(lang="en")
     include includes/header.pug
     .container
       h1 Create an account
-      form#main-form(method="POST" enctype="multipart/form-data")
-        input(type="hidden" name="csrfToken" value=csrfToken)
-
+      form#main-form(action=`?csrfToken=${csrfToken}` method="POST" enctype="multipart/form-data")
         label(for="email") Email address
         input#email(type="email", name="email", value=email, tabindex="-1", readonly)
 
@@ -29,7 +27,7 @@ html(lang="en")
           small This won't be used for logging in, only for your profile.
 
         label(for="profile-picture") Profile picture
-        input#profile-picture(type="file" name="profilePicture" accept="image/*)
+        input#profile-picture(type="file" name="profilePicture" accept="image/*")
 
-        button(type="submit") Create account
+        button.wide-button(type="submit") Create account
 

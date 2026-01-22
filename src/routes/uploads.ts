@@ -8,7 +8,7 @@ import sharp from "sharp";
 // proper storage/distribution should probably use some cloud service
 // Storing and distributing files on the server is rather bad idea!
 // As a result, the stuff in this file is currently a bit spaghetti and magical.
-const imagesDir = path.join("/uploads", "images");
+const imagesDir = path.join("/app", "uploads", "images");
 fs.mkdir(imagesDir, { recursive: true }, (err) => {
   // Ignore errors about directories existing
   if (err && err.code !== "EEXIST") {
