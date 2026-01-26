@@ -9,6 +9,16 @@ html(lang="en")
   body
     include includes/header.pug
     .container
-      img(src=pfpSrc alt="User's profile picture" srcset=pfpSrcset)
+      input#pfp-toggle.hidden(type="checkbox")
+      label.zm.dib(for="pfp-toggle")
+        picture
+          each source in pfpSources
+            source(srcset=source.srcset type=source.mimeType)
+          img#pfp-main(src=pfpSrc alt="User's profile picture")
+      label#pfp-overlay(for="pfp-toggle")
+        picture
+          each source in pfpSources
+            source(srcset=source.srcset type=source.mimeType)
+          img(src=pfpSrc alt="User's profile picture")
       h1 #{user.displayName}
       h2.duller #{user.vanityId}

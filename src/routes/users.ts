@@ -16,16 +16,18 @@ router.get("/:vanityId", async (req, res) => {
     return;
   }
 
-  let pfpSrc: string;
-  let pfpSrcset: string;
+  let pfpImgSrc: string;
+  const pfpSources = [];
   if (user.pfp) {
-    pfpSrc = `${user.pfp.path}.avif`;
-    pfpSrcset = `${user.pfp.path}.avif, ${user.pfp.path}.webp, ${user.pfp.path}.png`;
+    pfpImgSrc = `${user.pfp.path}.avif`;
+    pfpSources.push(
+      { mimeType: "image/avif", srcset: `${user.pfp.path}.avif` },
+      { mimeType: "image/webp", srcset: `${user.pfp.path}.webp` },
+    );
   } else {
-    pfpSrc = "/static/default-pfp.png";
-    pfpSrcset = pfpSrc;
+    pfpImgSrc = "/static/default-pfp.png";
   }
-  res.render("view-user", { user, pfpSrc, pfpSrcset });
+  res.render("view-user", { user, pfpImgSrc, pfpSources });
 });
 
 export default router;
