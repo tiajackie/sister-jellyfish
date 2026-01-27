@@ -108,7 +108,9 @@ app.set("view engine", "pug");
 app.get("/", async (_req, res) => {
   try {
     const listings = await prisma.listing.findMany({
-      orderBy: { id: "desc" },
+      orderBy: { createdAt: "desc" },
+      // TODO: remove magic number
+      take: 20,
       include: { author: { select: { vanityId: true, displayName: true } } },
     });
     res.render("listings-index", { listings });
