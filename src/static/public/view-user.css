@@ -1,5 +1,15 @@
-.container {
+#profile-container {
+  background-color: black;
   padding: 1rem;
+}
+
+#user-header {
+  display: flex;
+}
+
+#pfp-container {
+  display: inline-block;
+  margin: 0;
 }
 
 #pfp-main {
@@ -39,10 +49,26 @@
   visibility: visible;
 }
 
-.zm {
+#user-header-text {
+  display: flex;
+  flex-direction: column;
+  margin-left: 1rem;
+}
+
+.f1 {
+  flex: 1;
+}
+
+#name {
   margin: 0;
 }
 
-.dib {
-  display: inline-block;
+#vanity {
+  color: rgb(var(--text-color-dull));
+
+  &::before {
+    color: rgb(var(--text-color-duller));
+    content: "@ ";
+    font-size: 80%;
+  }
 }

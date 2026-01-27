@@ -6,19 +6,42 @@ html(lang="en")
     title Index#{websiteTitleSuffix}
     link(rel="stylesheet", type="text/css", href="/static/common.css")
     link(rel="stylesheet", type="text/css", href="/static/view-user.css")
+    link(rel="stylesheet", type="text/css", href="/static/index.css")
   body
     include includes/header.pug
-    .container
-      input#pfp-toggle.hidden(type="checkbox")
-      label.zm.dib(for="pfp-toggle")
-        picture
-          each source in pfpSources
-            source(srcset=source.srcset type=source.mimeType)
-          img#pfp-main(src=pfpSrc alt="User's profile picture")
-      label#pfp-overlay(for="pfp-toggle")
-        picture
-          each source in pfpSources
-            source(srcset=source.srcset type=source.mimeType)
-          img(src=pfpSrc alt="User's profile picture")
-      h1 #{user.displayName}
-      h2.duller #{user.vanityId}
+    #profile-container
+      #user-header
+        input#pfp-toggle.hidden(type="checkbox")
+        label#pfp-container(for="pfp-toggle")
+          picture
+            each source in pfpSources
+              source(srcset=source.srcset type=source.mimeType)
+            img#pfp-main(src=pfpImgSrc alt="User's profile picture")
+        label#pfp-overlay(for="pfp-toggle")
+          picture
+            each source in pfpSources
+              source(srcset=source.srcset type=source.mimeType)
+            img(src=pfpImgSrc alt="User's profile picture")
+        #user-header-text
+          .f1
+          .f1
+            h1#name #{user.displayName}
+            h2#vanity #{user.vanityId}
+
+    #listings-container
+      h1 Listings
+      #listings
+        each listing in listings
+          .listing
+            a.to-listing(href=`/listings/${listing.publicId}`)
+              .title #{listing.title}
+              if listing.price === null
+                .a-desc-no-deco No price specified
+              else if listing.price.isZero()
+                .a-desc-no-deco Free
+              else
+                .a-desc-no-deco #{getCurrencyDisplayString(listing.currency)} #{listing.price}
+            if (listing.description.length > 200)
+              .description #{listing.description.substring(0, 200)}&hellip;
+            else
+              .description #{listing.description}

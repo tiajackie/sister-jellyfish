@@ -1,14 +1,16 @@
 import express from "express";
-import path from "path";
 import { prisma } from "../prisma-client";
-import * as z from "zod";
 
 const router = express.Router();
 
 router.get("/:vanityId", async (req, res) => {
   const user = await prisma.user.findUnique({
     where: { vanityId: req.params.vanityId },
-    include: { pfp: true },
+    include: {
+      pfp: true,
+      // TODO: remove magic number, add pagination
+      listings: { take: 20 },
+    },
   });
   if (!user) {
     // TODO: add "user not found" page
@@ -27,7 +29,7 @@ router.get("/:vanityId", async (req, res) => {
   } else {
     pfpImgSrc = "/static/default-pfp.png";
   }
-  res.render("view-user", { user, pfpImgSrc, pfpSources });
+  res.render("view-user", { user, pfpImgSrc, pfpSources, listings: user.listings });
 });
 
 export default router;
