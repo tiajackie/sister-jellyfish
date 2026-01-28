@@ -21,7 +21,7 @@ router.get("/:vanityId", async (req, res) => {
   let pfpImgSrc: string;
   const pfpSources = [];
   if (user.pfp) {
-    pfpImgSrc = `${user.pfp.path}.avif`;
+    pfpImgSrc = `${user.pfp.path}.png`;
     pfpSources.push(
       { mimeType: "image/avif", srcset: `${user.pfp.path}.avif` },
       { mimeType: "image/webp", srcset: `${user.pfp.path}.webp` },
