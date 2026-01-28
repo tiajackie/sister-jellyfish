@@ -26,6 +26,9 @@ html(lang="en")
             option(value="GHS", selected) Ghanaian cedi (GH₵)
             option(value="NGN") Nigerian naira (₦)
 
+        label(for="images") Images
+        input#images(type="file" name="images" accept="image/*" multiple)
+
         label(for="description") Details
         textarea#description(name="description" placeholder="Enter some optional details...")
 

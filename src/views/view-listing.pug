@@ -8,8 +8,16 @@ html(lang="en")
     link(rel="stylesheet", type="text/css", href="/static/view-listing.css")
   body
     include includes/header.pug
-    .container
-      .listing
+    #listing-container
+      if imagePathSets.length
+        #listing-images
+          each imagePathSet, imageIndex in imagePathSets
+            picture.listing-image-container
+              each source in imagePathSet.pictureSources
+                source(srcset=source.srcset type=source.mimeType)
+              img.listing-image(id=`img-${imageIndex + 1}` src=imagePathSet.imgSrc alt=`Image number ${imageIndex + 1}`)
+
+      #listing-text-container
         h1.title #{listing.title}
         .duller price:&nbsp;
           if listing.price === null

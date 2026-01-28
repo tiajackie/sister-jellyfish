@@ -27,8 +27,36 @@ export async function saveProfilePicture(imagePath: string) {
   const outputFilename = randomUUID();
   const outputPath = path.join(imagesDir, outputFilename);
   const avifPath = `${outputPath}.avif`;
+  // TODO: handle unsupported format error
+  // TODO: consider removing redundant file size restriction?
   await sharp(imagePath)
     .resize(256, 256, { fit: "cover" })
+    .avif()
+    .toFile(avifPath);
+  // Save WebP and PNG alternatives for legacy support
+  await sharp(avifPath)
+    .webp()
+    .toFile(`${outputPath}.webp`);
+  await sharp(avifPath)
+    .png()
+    .toFile(`${outputPath}.png`);
+
+  // Delete original file, no longer required
+  fs.unlink(imagePath, (err) => {
+    if (err) {
+      console.error(`Error deleting uploaded file after saving profile picture:\n${err.message}`);
+    }
+  });
+  const outputUrl = `/uploads/images/${outputFilename}`;
+  return outputUrl;
+}
+
+export async function saveListingRaster(imagePath: string) {
+  const outputFilename = randomUUID();
+  const outputPath = path.join(imagesDir, outputFilename);
+  const avifPath = `${outputPath}.avif`;
+  // TODO: handle unsupported format error
+  await sharp(imagePath)
     .avif()
     .toFile(avifPath);
   // Save WebP and PNG alternatives for legacy support
