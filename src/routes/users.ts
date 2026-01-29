@@ -9,7 +9,10 @@ router.get("/:vanityId", async (req, res) => {
     include: {
       pfp: true,
       // TODO: remove magic number, add pagination
-      listings: { take: 20 },
+      listings: {
+        orderBy: { createdAt: "desc" },
+        take: 20,
+      },
     },
   });
   if (!user) {
