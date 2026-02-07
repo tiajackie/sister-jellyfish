@@ -108,6 +108,7 @@ app.set("view engine", "pug");
 app.get("/", async (_req, res) => {
   try {
     const listings = await prisma.listing.findMany({
+      where: { isPublished: true },
       orderBy: { createdAt: "desc" },
       // TODO: remove magic number
       take: 20,

@@ -10,6 +10,7 @@ router.get("/:vanityId", async (req, res) => {
       pfp: true,
       // TODO: remove magic number, add pagination
       listings: {
+        where: { isPublished: true },
         orderBy: { createdAt: "desc" },
         take: 20,
       },

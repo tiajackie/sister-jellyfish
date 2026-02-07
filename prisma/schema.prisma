@@ -45,6 +45,7 @@ model Listing {
   authorId       BigInt
   price          Decimal?
   currency       String?
+  isPublished    Boolean         @default(true)
   listingRasters ListingRaster[]
 }
 

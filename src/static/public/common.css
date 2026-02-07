@@ -16,6 +16,7 @@
   --danger-color: from #c06060 r g b;
   --accent-color: from darkcyan r g b;
   --dull-color: from #808080 r g b;
+  --base-bg-color: from #202828 r g b;
 }
 
 * {
@@ -32,7 +33,7 @@ html {
 body {
   font-family: "Crimson Pro", serif;
   color: rgb(var(--text-color-main));
-  background: #202828;
+  background: rgb(var(--base-bg-color));
   margin: 0;
   padding: 0;
   min-height: 100%;

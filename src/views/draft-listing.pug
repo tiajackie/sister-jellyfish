@@ -1,44 +1,63 @@
+-
+  const urlSuffix = existingListing ? `/${existingListing.publicId}` : "";
+  const publishButtonText = existingListing?.isPublished ? "Publish changes" : "Publish listing";
+  const saveDraftButtonText = existingListing?.isPublished ? "Unpublish draft" : "Save draft";
+  const titleValue = existingListing?.title;
+  const priceValue = existingListing?.price;
+  const currencyValue = existingListing?.currency ?? "GHS";
+  const descriptionValue = existingListing?.description;
 doctype html
 html(lang="en")
   head
     meta(charset="UTF-8")
     meta(name="viewport", content="width=device-width, initial-scale=1.0")
-    title New listing#{websiteTitleSuffix}
+    title #{existingListing ? "Edit listing" : "New listing"}#{websiteTitleSuffix}
     link(rel="stylesheet", type="text/css", href="/static/common.css")
     link(rel="stylesheet", type="text/css", href="/static/draft-listing.css")
   body
     include includes/header.pug
-    //- add link to edit existing?
     .container
       if existingListing
         h1 Edit listing
       else
         h1 New listing
-      form#draft-form(action=`?csrfToken=${csrfToken}` method="POST" enctype="multipart/form-data")
+      form#draft-form(action=`/listings/save${urlSuffix}?csrfToken=${csrfToken}` method="POST" enctype="multipart/form-data")
         label(for="title") Title
-        input#title(type="text" name="title" required)
+        input#title(type="text" name="title" required value=titleValue)
 
         label(for="price") Price
         #price-container
-          input#price(type="number" name="price" step="0.01" min="0")
+          input#price(type="number" name="price" step="0.01" min="0" value=priceValue)
 
+          //- TODO: generate programmatically
           select#currency-select(name="currency")
-            option(value="GHS", selected) Ghanaian cedi (GH₵)
-            option(value="NGN") Nigerian naira (₦)
+            option(value="GHS" selected="GHS"===currencyValue) Ghanaian cedi (GH₵)
+            option(value="NGN" selected="NGN"===currencyValue) Nigerian naira (₦)
 
-        label(for="images") Images
+        label(for="images") Images (up to 10 total)
         input#images(type="file" name="images" accept="image/*" multiple)
+        if imagePathSets
+          #listing-images
+            each imagePathSet, imageIndex in imagePathSets
+              .listing-image-container
+                input.delete-img-toggle(id=`delete-img-${imageIndex}` type="checkbox" name=`delete-img-${imageIndex}` value=imagePathSet.basePath)
+                picture.listing-image-picture
+                  each source in imagePathSet.pictureSources
+                    source(srcset=source.srcset type=source.mimeType)
+                  img.listing-image(id=`img-${imageIndex + 1}` src=imagePathSet.imgSrc alt=`Image number ${imageIndex + 1}`)
+                label.delete-img-label.delete-label(for=`delete-img-${imageIndex}`) Delete
+                label.delete-img-label.restore-label(for=`delete-img-${imageIndex}`) Restore
 
         label(for="description") Details
-        textarea#description(name="description" placeholder="Enter some optional details...")
+        textarea#description(name="description" placeholder="Enter some optional details...") #{descriptionValue}
 
         //- TODO: add category selector
 
         #button-split
           #draft-actions
-            button#save-draft(type="submit" formaction="./draft/save") Save draft
+            button#save-draft(type="submit" formaction=`/listings/save-draft${urlSuffix}?csrfToken=${csrfToken}`) #{saveDraftButtonText}
             if existingListing
-              form#delete-draft-form(action="./draft/delete" method="POST" hidden)
+              form#delete-draft-form(action=`/listings/delete-draft/${existingListing.publicId}` method="POST" hidden)
                 input(type="hidden" name="csrfToken" value=csrfToken)
               button#delete-draft(type="submit" form="delete-draft-form") Delete draft
-          button(type="submit") Create listing
+          button(type="submit") #{publishButtonText}
