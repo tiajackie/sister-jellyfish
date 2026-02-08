@@ -54,6 +54,7 @@ export async function saveProfilePicture(imagePath: string) {
 export async function saveListingRaster(imagePath: string) {
   const outputFilename = randomUUID();
   const outputPath = path.join(imagesDir, outputFilename);
+  console.log(`Saving uploaded listing raster to ${outputPath}`);
   const avifPath = `${outputPath}.avif`;
   // TODO: handle unsupported format error
   await sharp(imagePath)
@@ -75,6 +76,21 @@ export async function saveListingRaster(imagePath: string) {
   });
   const outputUrl = `/uploads/images/${outputFilename}`;
   return outputUrl;
+}
+
+// TODO: regularly go through existing files and delete ones not in db
+export function deleteRasterUploadFile(publicPath: string) {
+  // TODO: this is a very fragile way to do things
+  const fsBasePath = path.join(imagesDir, publicPath.replace("/uploads/images/", ""));
+  console.log(`Deleting uploaded listing raster at ${fsBasePath}`);
+  const actualPaths = [`${fsBasePath}.avif`, `${fsBasePath}.webp`, `${fsBasePath}.png`];
+  actualPaths.forEach((actualPath) => {
+    fs.unlink(actualPath, (err) => {
+      if (err) {
+        console.error(`Error deleting uploaded files at ${fsBasePath}:\n${err.message}`);
+      }
+    });
+  });
 }
 
 export default router;

@@ -4,7 +4,7 @@ import path from "path";
 import * as z from "zod";
 
 import { prisma } from "../prisma-client";
-import { saveListingRaster } from "./uploads";
+import { deleteRasterUploadFile, saveListingRaster } from "./uploads";
 import type { ListingRaster } from "../../generated/prisma_client/browser";
 
 const MAX_NUM_IMAGES_PER_LISTING = 10;
@@ -210,13 +210,19 @@ async function dbDeleteListingRasters(userId: string, paths: string[]) {
   });
   // TODO: it's conceivable that the same image could be reused in multiple places in the future.
   // In that case, do NOT naively delete the images here, unless they aren't used anywhere else.
-  const dbDeleteRasterUploads = prisma.rasterUpload.deleteMany({
+  const rasterUploadsLookupOptions = {
     where: {
       uploaderId: BigInt(userId),
       path: { in: paths },
     },
-  });
-  return await prisma.$transaction([dbDeleteListingRasters, dbDeleteRasterUploads]);
+  };
+  const dbGetRasterUploads = prisma.rasterUpload.findMany(rasterUploadsLookupOptions);
+  const dbDeleteRasterUploads = prisma.rasterUpload.deleteMany(rasterUploadsLookupOptions);
+  return await prisma.$transaction([
+    dbDeleteListingRasters,
+    dbGetRasterUploads,
+    dbDeleteRasterUploads,
+  ]);
 }
 
 function getDisplayPriorityUpdates(images: ListingRaster[]) {
@@ -238,7 +244,8 @@ const updateListing = async (req: express.Request<{ publicId: string }>, res: ex
 
   const imagePathsToDelete = getImagePathsToDelete(req.body);
   if (imagePathsToDelete.length) {
-    await dbDeleteListingRasters(req.session.userId, imagePathsToDelete);
+    const [, uploads] = await dbDeleteListingRasters(req.session.userId, imagePathsToDelete);
+    uploads.forEach((upload) => { deleteRasterUploadFile(upload.path); });
   }
 
   const remainingImages = await prisma.listingRaster.findMany({
