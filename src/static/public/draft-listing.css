@@ -111,3 +111,9 @@
 .delete-img-toggle:not(:checked)~.restore-label {
   display: none;
 }
+
+.not-published-notice {
+  background-color: rgb(var(--caution-color));
+  color: black;
+  padding: 1rem;
+}

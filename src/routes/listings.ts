@@ -420,11 +420,12 @@ router.route("/:publicId")
     const listing = await prisma.listing.findUnique({
       where: { publicId: req.params.publicId },
       include: {
-        author: { select: { vanityId: true, displayName: true } },
+        author: true,
         listingRasters: { include: { raster: true } },
       },
     });
     if (listing) {
+      const isOwnListing = req.session.userId === listing.author.id.toString();
       const imagePathSets = listing.listingRasters.map((listingRaster) => ({
         imgSrc: `${listingRaster.raster.path}.png`,
         pictureSources: [
@@ -432,7 +433,7 @@ router.route("/:publicId")
           { mimeType: "image/webp", srcset: `${listingRaster.raster.path}.webp` },
         ],
       }));
-      res.render("view-listing", { listing, imagePathSets });
+      res.render("view-listing", { listing, isOwnListing, imagePathSets });
       return;
     } else {
       res.status(404).end();

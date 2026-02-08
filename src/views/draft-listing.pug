@@ -1,7 +1,8 @@
 -
   const urlSuffix = existingListing ? `/${existingListing.publicId}` : "";
   const publishButtonText = existingListing?.isPublished ? "Publish changes" : "Publish listing";
-  const saveDraftButtonText = existingListing?.isPublished ? "Unpublish draft" : "Save draft";
+  const saveDraftButtonText = existingListing?.isPublished ? "Unpublish and save" : "Save draft";
+  const deleteButtonText = existingListing?.isPublished ? "Delete listing" : "Delete draft";
   const titleValue = existingListing?.title;
   const priceValue = existingListing?.price;
   const currencyValue = existingListing?.currency ?? "GHS";
@@ -19,6 +20,8 @@ html(lang="en")
     .container
       if existingListing
         h1 Edit listing
+        if !existingListing.isPublished
+          .not-published-notice This listing is currently saved as a draft. Only you can see it.
       else
         h1 New listing
       form#draft-form(action=`/listings/save${urlSuffix}?csrfToken=${csrfToken}` method="POST" enctype="multipart/form-data")
@@ -54,10 +57,12 @@ html(lang="en")
         //- TODO: add category selector
 
         #button-split
+          //- TODO: add "save and continue editing"
+          //- This should be separate from "save as draft" and "publish changes"
           #draft-actions
             button#save-draft(type="submit" formaction=`/listings/save-draft${urlSuffix}?csrfToken=${csrfToken}`) #{saveDraftButtonText}
             if existingListing
               form#delete-draft-form(action=`/listings/delete-draft/${existingListing.publicId}` method="POST" hidden)
                 input(type="hidden" name="csrfToken" value=csrfToken)
-              button#delete-draft(type="submit" form="delete-draft-form") Delete draft
+              button#delete-draft(type="submit" form="delete-draft-form") #{deleteButtonText}
           button(type="submit") #{publishButtonText}

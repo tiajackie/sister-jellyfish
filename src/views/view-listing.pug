@@ -9,6 +9,10 @@ html(lang="en")
   body
     include includes/header.pug
     #listing-container
+      if isOwnListing
+        a.edit-listing-box(href=`/listings/edit/${listing.publicId}`) Edit listing
+      if !listing.isPublished
+        .not-published-notice This listing is currently saved as a draft. Only you can see it.
       if imagePathSets.length
         #listing-images
           each imagePathSet, imageIndex in imagePathSets
