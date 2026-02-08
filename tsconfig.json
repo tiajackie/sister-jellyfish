@@ -13,9 +13,6 @@
     "lib": [
       "esnext"
     ],
-    "types": [
-      "node"
-    ],
     "allowJs": true,
     // and npm install -D @types/node
     // Other Outputs
