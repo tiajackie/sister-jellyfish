@@ -38,7 +38,7 @@ html(lang="en")
 
         label(for="images") Images (up to 10 total)
         input#images(type="file" name="images" accept="image/*" multiple)
-        if imagePathSets
+        if imagePathSets && imagePathSets.length
           #listing-images
             each imagePathSet, imageIndex in imagePathSets
               .listing-image-container
