@@ -32,10 +32,9 @@ html(lang="en")
         #price-container
           input#price(type="number" name="price" step="0.01" min="0" value=priceValue)
 
-          //- TODO: generate programmatically
           select#currency-select(name="currency")
-            option(value="GHS" selected="GHS"===currencyValue) Ghanaian cedi (GH₵)
-            option(value="NGN" selected="NGN"===currencyValue) Nigerian naira (₦)
+            for code in getSupportedCurrencies()
+              option(value=code selected=code===currencyValue) #{getCurrencyName(code)} (#{getCurrencySymbol(code)})
 
         label(for="images") Images (up to 10 total)
         input#images(type="file" name="images" accept="image/*" multiple)

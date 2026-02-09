@@ -6,6 +6,7 @@ import * as z from "zod";
 import { prisma } from "../prisma-client";
 import { deleteRasterUploadFile, saveListingRaster } from "./uploads";
 import type { ListingRaster } from "../../generated/prisma_client/browser";
+import { getSupportedCurrencies } from "../services/currency";
 
 const MAX_NUM_IMAGES_PER_LISTING = 10;
 const MAX_IMAGE_SIZE_MiB = 10;
@@ -29,9 +30,8 @@ function isValidPrice(input: string): boolean {
   return /^[0-9]+(?:\.[0-9]{0,2})?$/.test(input);
 }
 
-const acceptedCurrencies = new Set(["GHS", "NGN"]);
 function isValidCurrency(input: string): boolean {
-  return acceptedCurrencies.has(input.toUpperCase());
+  return getSupportedCurrencies().includes(input);
 }
 
 const CreateListingBodySchema = z.object({

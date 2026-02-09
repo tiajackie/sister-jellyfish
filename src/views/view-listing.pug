@@ -29,7 +29,7 @@ html(lang="en")
           else if listing.price.isZero()
             span#price Free
           else
-            span#price #{getCurrencyDisplayString(listing.currency)} #{listing.price}
+            span#price #{getCurrencySymbol(listing.currency)} #{listing.price}
 
         a#author-link(href=`/users/${listing.author.vanityId}`)
           .a-desc-no-deco.duller posted by&nbsp;

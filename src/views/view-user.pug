@@ -40,7 +40,7 @@ html(lang="en")
               else if listing.price.isZero()
                 .a-desc-no-deco Free
               else
-                .a-desc-no-deco #{getCurrencyDisplayString(listing.currency)} #{listing.price}
+                .a-desc-no-deco #{getCurrencySymbol(listing.currency)} #{listing.price}
             if (listing.description.length > 200)
               .description #{listing.description.substring(0, 200)}&hellip;
             else

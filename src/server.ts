@@ -15,7 +15,7 @@ import listingsRouter from "./routes/listings";
 import uploadsRouter from "./routes/uploads";
 import usersRouter from "./routes/users";
 import { createCsrfToken, verifyCsrfToken } from "./services/csrf-tokens";
-import { getCurrencyDisplayString } from "./services/currency";
+import { getCurrencyName, getCurrencySymbol, getSupportedCurrencies } from "./services/currency";
 
 
 const app = express();
@@ -100,7 +100,9 @@ app.use((req, res, next) => {
   next();
 });
 // Include common rendering utilities.
-app.locals["getCurrencyDisplayString"] = getCurrencyDisplayString;
+app.locals["getCurrencySymbol"] = getCurrencySymbol;
+app.locals["getCurrencyName"] = getCurrencyName;
+app.locals["getSupportedCurrencies"] = getSupportedCurrencies;
 
 app.set("views", "src/views");
 app.set("view engine", "pug");
