@@ -1,0 +1,24 @@
+#category-selection-container {
+  padding: 1rem;
+}
+
+fieldset {
+  margin-bottom: 1rem;
+}
+
+.radio-row {
+  display: flex;
+  padding: 0.4rem;
+}
+
+.radio {
+  margin: 0;
+  width: auto;
+}
+
+.radio-label {
+  display: inline-block;
+  flex: 1;
+  margin: 0;
+  padding: 0 0 0 1rem;
+}

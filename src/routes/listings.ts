@@ -415,6 +415,13 @@ router.post("/save-draft/:publicId",
 );
 
 
+router.route("/new")
+  .get(async (req, res) => {
+    const categories = await prisma.listingCategory.findMany({ include: { subcategories: true } });
+    res.render("new-listing-category-selection", { categories });
+  });
+
+
 router.route("/:publicId")
   .get(async (req, res) => {
     const listing = await prisma.listing.findUnique({
