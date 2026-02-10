@@ -68,3 +68,16 @@ model ListingRaster {
 
   @@id([listingId, rasterId])
 }
+
+model ListingCategory {
+  code          String               @id
+  label         String               @unique
+  subcategories ListingSubcategory[]
+}
+
+model ListingSubcategory {
+  code       String          @id
+  label      String
+  parent     ListingCategory @relation(fields: [parentCode], references: [code])
+  parentCode String
+}
