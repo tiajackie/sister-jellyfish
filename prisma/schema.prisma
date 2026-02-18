@@ -36,17 +36,19 @@ model User {
 }
 
 model Listing {
-  id             BigInt          @id @default(autoincrement())
-  publicId       String          @unique @default(dbgenerated("uuidv7()")) @db.Uuid
-  createdAt      DateTime        @default(now())
-  title          String
-  description    String
-  author         User            @relation(fields: [authorId], references: [id])
-  authorId       BigInt
-  price          Decimal?
-  currency       String?
-  isPublished    Boolean         @default(true)
-  listingRasters ListingRaster[]
+  id              BigInt              @id @default(autoincrement())
+  publicId        String              @unique @default(dbgenerated("uuidv7()")) @db.Uuid
+  createdAt       DateTime            @default(now())
+  title           String
+  description     String
+  author          User                @relation(fields: [authorId], references: [id])
+  authorId        BigInt
+  price           Decimal?
+  currency        String?
+  isPublished     Boolean             @default(true)
+  subcategory     ListingSubcategory? @relation(fields: [subcategoryCode], references: [code])
+  subcategoryCode String?
+  listingRasters  ListingRaster[]
 }
 
 model RasterUpload {
@@ -80,4 +82,5 @@ model ListingSubcategory {
   label      String
   parent     ListingCategory @relation(fields: [parentCode], references: [code])
   parentCode String
+  listings   Listing[]
 }

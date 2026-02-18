@@ -35,6 +35,7 @@ function isValidCurrency(input: string): boolean {
 }
 
 const CreateListingBodySchema = z.object({
+  subcategoryCode: z.string(),
   title: z.string(),
   description: z.string(),
   price: z.string().optional(),
@@ -114,6 +115,7 @@ const validateDraft = (req: express.Request, res: express.Response) => {
     savedCurrency = null;
   }
   return {
+    subcategoryCode: result.data.subcategoryCode,
     title,
     description,
     price: savedPrice,
@@ -338,9 +340,31 @@ const multerErrorHandler: express.ErrorRequestHandler = (err, _req, res, next) =
 };
 
 
-router.get("/create", (req, res) => {
+const NewListingCategorySelectionBodySchema = z.object({ subcategory: z.string() });
+router.route("/create")
+  .get(async (req, res) => {
+    try { ensureLogin(req, res); } catch { return; }
+    const categories = await prisma.listingCategory.findMany({ include: { subcategories: true } });
+    res.render("new-listing-category-selection", { categories });
+  })
+  .post((req, res) => {
+    const result = NewListingCategorySelectionBodySchema.safeParse(req.body);
+    if (!result.success) {
+      console.error(result.error);
+      res.status(400).json({
+        err: 2,
+        msg: "Invalid request body",
+      });
+      return;
+    }
+
+    res.redirect(`/listings/create/${result.data.subcategory}`);
+  });
+
+
+router.get("/create/:subcategoryCode", (req, res) => {
   try { ensureLogin(req, res); } catch { return; }
-  res.render("draft-listing");
+  res.render("draft-listing", { subcategoryCode: req.params.subcategoryCode });
 });
 
 router.post("/save",
@@ -413,13 +437,6 @@ router.post("/save-draft/:publicId",
   }) satisfies express.RequestHandler<{ publicId: string }>,
   multerErrorHandler,
 );
-
-
-router.route("/new")
-  .get(async (req, res) => {
-    const categories = await prisma.listingCategory.findMany({ include: { subcategories: true } });
-    res.render("new-listing-category-selection", { categories });
-  });
 
 
 router.route("/:publicId")

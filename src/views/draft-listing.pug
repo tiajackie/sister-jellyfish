@@ -3,6 +3,7 @@
   const publishButtonText = existingListing?.isPublished ? "Publish changes" : "Publish listing";
   const saveDraftButtonText = existingListing?.isPublished ? "Unpublish and save" : "Save draft";
   const deleteButtonText = existingListing?.isPublished ? "Delete listing" : "Delete draft";
+  const subcategoryCodeValue = existingListing?.subcagetoryCode ?? subcategoryCode;
   const titleValue = existingListing?.title;
   const priceValue = existingListing?.price;
   const currencyValue = existingListing?.currency ?? "GHS";
@@ -25,6 +26,8 @@ html(lang="en")
       else
         h1 New listing
       form#draft-form(action=`/listings/save${urlSuffix}?csrfToken=${csrfToken}` method="POST" enctype="multipart/form-data")
+        input(type="hidden" name="subcategoryCode" value=subcategoryCodeValue)
+
         label(for="title") Title
         input#title(type="text" name="title" required value=titleValue)
 
